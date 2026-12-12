@@ -1,5 +1,7 @@
 # The Other Wire
 
+[**Open the notebook**](https://w3ziqv.github.io/the-other-wire/)
+
 The bulb is already on. Why does it need the other wire?
 
 Erase a piece of wire to find out. Then compare two ammeters, track down a faulty switch, and try to light the bulb with a single wire.
@@ -39,6 +41,10 @@ python3 tests/browser.py
 ```
 
 The browser tests load the packaged site and the standalone HTML. They cover keyboard navigation, touch emulation, language changes, puzzle sharing and the separate reader test form. The form keeps answers in memory until the facilitator downloads them or closes the tab.
+
+## Publishing updates
+
+GitHub Pages serves the root of the `gh-pages` branch. Changes on `main` do not go live automatically. After testing, unpack `The-Other-Wire-site.zip` at the root of a clean checkout of `gh-pages`. Keep `.nojekyll` and `docs/thumbnail.png`, check for obsolete assets, then commit and push that branch. Check the [deployment status](https://github.com/w3ziqv/the-other-wire/actions) before sharing the link.
 
 ## Credits
 
