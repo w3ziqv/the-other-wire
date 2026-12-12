@@ -48,6 +48,6 @@ GitHub Pages serves the root of the `gh-pages` branch. Changes on `main` do not 
 
 ## Credits
 
-The original idea and concept are mine. I used AI to generate the initial code, translations and tests.
+I came up with the question and the idea for an interactive physics notebook. I used AI for coding, translation and testing.
 
 The [OpenMoji](https://openmoji.org/) icons and their display variations are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). See [individual credits](art/CREDITS.txt). The thumbnail is a browser screenshot of the notebook. [Kalam](fonts/kalam-LICENSE.txt) and [Source Sans 3](fonts/source-sans-3-LICENSE.txt) are distributed under the SIL Open Font License.
