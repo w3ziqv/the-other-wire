@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="art/1F4A1.svg">
+  <title>The Other Wire · Hack Club Explorables</title>
+  <meta name="description" content="Erase part of a wire and see what happens to the bulb. A tiny circuit experiment you can draw back in.">
+  <link rel="stylesheet" href="notebook.css">
+  <link rel="stylesheet" href="lab.css">
+  <script src="words.js" defer></script>
+  <script src="circuit.js" defer></script>
+  <script src="experiment.js" defer></script>
+</head>
+<body>
+
+  <div class="binding" aria-hidden="true"><i></i><i></i><i></i></div>
+  <main>
+    <header>
+      <div class="title">
+        <img src="art/1F4D5.svg" alt="" width="44" height="44">
+        <span data-t="title">The Other Wire</span>
+      </div>
+      <div class="controls">
+        <label class="locale"><span class="sr" data-t="language"></span>
+          <select id="lang">
+            <option lang="en" value="en">English</option>
+            <option lang="pl" value="pl">Polski</option>
+            <option lang="es" value="es">Español</option>
+          </select>
+        </label>
+        <button class="page" aria-controls="contents" aria-expanded="false">
+          <b data-t="pages">Pages</b> <span><b id="num">01</b></span>
+        </button>
+        <nav id="contents" hidden></nav>
+      </div>
+    </header>
+    <h1 tabindex="-1"><b id="line1"></b><br><b id="line2"></b><span><b id="underline"></b></span></h1>
+    <noscript>Turn on JavaScript to try the experiment.</noscript>
+    <section class="experiment" aria-label="Circuit experiment" aria-describedby="description">
+      <p class="sr" id="description" data-t="intro">Two wires connect the battery to the bulb, one from each terminal. Use the eraser to break a wire and the pencil to repair it.</p>
+      <div class="scene">
+        <div class="diagram" aria-hidden="true">
+          <div class="lead positive"><i class="segment" id="upper"></i></div>
+          <div class="lead negative"><i class="segment" id="lower"></i></div>
+          <div class="cell">
+            <img src="art/1F50B.svg" alt="">
+            <span class="plus">+</span><span class="minus">−</span>
+          </div>
+          <div class="bulb"><img src="art/1F4A1.svg" alt=""></div>
+          <div class="annotations battery-label" data-t="cell"></div>
+          <div class="annotations bulb-label" data-t="lamp"></div>
+        </div>
+        <button class="tool bottom" data-wire="lower">
+          <img class="instrument" src="art/270F.svg" alt="">
+          <span class="hint"><span>Erase this bit</span></span>
+        </button>
+        <button class="tool top" data-wire="upper" hidden>
+          <img class="instrument" src="art/270F.svg" alt="">
+          <span class="hint"><span>Try this wire</span></span>
+        </button>
+        <div class="reading before" hidden></div>
+        <div class="reading after" hidden></div>
+      </div>
+      <section id="measure" hidden>
+        <div id="guess">
+          <h2 data-t="predict"></h2>
+          <div class="choices">
+            <button data-answer="less" data-t="less"></button>
+            <button data-answer="same" data-t="same"></button>
+            <button data-answer="more" data-t="more"></button>
+          </div>
+        </div>
+        <div id="bench" hidden>
+          <div class="adjust">
+            <label for="voltage"><span data-t="voltage"></span> <output id="volts"></output></label>
+            <input id="voltage" type="range" min="1" max="4" value="3" step="1">
+            <button class="action" id="cut"></button>
+          </div>
+          <div class="measure-note" role="status">
+            <h2 id="verdict"></h2><p id="watt"></p>
+          </div>
+          <p data-t="model" class="fine"></p>
+        </div>
+      </section>
+      <div class="results">
+        <div class="status" role="status" aria-atomic="true">
+          <img src="art/1F4A1.svg" alt="">
+          <div><strong>Bulb on</strong><span id="observation"></span></div>
+        </div>
+        <a id="explain" data-t="why" href="#why" hidden>Why? ↓</a>
+        <button id="restart">
+          <span aria-hidden="true">↺</span>
+          <span data-t="reset">Reset</span>
+        </button>
+      </div>
+      <section id="notes" hidden aria-labelledby="why">
+        <div class="trials">
+          <h2 data-t="history"></h2>
+          <dl>
+            <div><dt data-t="topGap"></dt><dd data-t="off"></dd></div>
+            <div><dt data-t="bottomGap"></dt><dd data-t="off"></dd></div>
+            <div><dt data-t="joined"></dt><dd data-t="on"></dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2 id="why" tabindex="-1" data-t="reason"></h2>
+          <p data-t="loop"></p><p data-t="energy"></p>
+        </div>
+      </section>
+    </section>
+    <section id="single" hidden>
+      <p data-t="oneSetup"></p>
+      <div class="contact-rig off" data-contact="gap" aria-hidden="true">
+        <div class="bulb"><img src="art/1F4A1.svg" alt=""></div>
+        <div class="contact-wire"></div>
+        <div class="contact-cell">
+          <div class="cell">
+            <img src="art/1F50B.svg" alt="">
+            <span class="plus">+</span><span class="minus">−</span>
+          </div>
+          <div class="sample"></div>
+        </div>
+        <span class="shell-label" data-t="shell"></span>
+        <span class="gap-label"></span>
+      </div>
+      <div id="oneGuess">
+        <h2 data-t="oneQuestion"></h2>
+        <div class="choices">
+          <button data-pick="yes" data-t="oneYes"></button>
+          <button data-pick="no" data-t="oneNo"></button>
+        </div>
+      </div>
+      <div id="oneTry" hidden>
+        <div id="samples" class="choices">
+          <button data-material="touch" data-t="touch"></button>
+          <button data-material="gap" data-t="gap"></button>
+          <button data-material="paper" data-t="paper"></button>
+          <button data-material="foil" data-t="foil"></button>
+        </div>
+        <div role="status" aria-atomic="true">
+          <h2 id="oneResult"></h2>
+          <p id="oneCopy"></p>
+        </div>
+        <p id="oneConclusion" hidden data-t="oneConclusion"></p>
+      </div>
+    </section>
+    <section id="network" hidden>
+      <div id="tasks">
+        <div class="taskline">
+          <button id="prevTask">←</button>
+          <span id="taskNum"></span>
+          <button id="nextTask">→</button>
+        </div>
+        <p id="goal"></p>
+      </div>
+      <div id="design" hidden>
+        <p data-t="make"></p>
+        <fieldset><legend data-t="target"></legend>
+          <div id="targets" class="choices"></div>
+        </fieldset>
+        <fieldset><legend data-t="lock"></legend>
+          <div id="locks" class="choices"></div>
+        </fieldset>
+      </div>
+      <div class="board">
+        <div class="rail feed"></div>
+        <div class="supply"><span>+</span><b data-t="cell"></b><span>−</span></div>
+        <div class="rail ground"></div>
+        <div id="lamps"></div>
+        <div id="links"></div>
+      </div>
+      <div class="feedback" aria-live="polite" aria-atomic="true">
+        <div id="bulbState"></div>
+        <p id="route"></p>
+        <p id="report"></p>
+      </div>
+      <div id="play" class="choices">
+        <button id="retry" data-t="retry"></button>
+        <button id="hint" data-t="tip"></button>
+        <button id="test" class="action" data-t="test" hidden></button>
+        <button id="advance" class="action" data-t="advance" hidden></button>
+        <button id="edit" data-t="edit" hidden></button>
+      </div>
+      <div id="builder" hidden>
+        <div class="choices">
+          <button id="preview" class="action" data-t="play"></button>
+          <button id="share" data-t="copy"></button>
+        </div>
+        <div id="codeLabel"><label for="code" data-t="code"></label>
+          <input type="text" id="code" maxlength="5" spellcheck="false" autocapitalize="characters">
+          <button id="load" data-t="load"></button>
+        </div>
+        <p id="message" role="status"></p>
+      </div>
+      <details>
+        <summary data-t="read"></summary><p data-t="layout"></p>
+      </details>
+    </section>
+    <footer>
+      <button id="prevPage"></button>
+      <button id="nextPage"></button>
+    </footer>
+    <aside class="credits">
+      <a href="https://openmoji.org/" rel="noopener">OpenMoji</a> ·
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>
+    </aside>
+  </main>
+</body>
+</html>

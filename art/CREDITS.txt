@@ -1,0 +1,14 @@
+All emoji artwork by OpenMoji contributors, OpenMoji 17.0.0.
+https://openmoji.org/
+https://github.com/hfg-gmuend/openmoji/tree/17.0.0/color/svg
+Source files from the npm package openmoji@17.0.0, color/svg.
+
+1F4A1 Light bulb by Sina Schulz
+1F50B Battery by Jonas Roßner
+1F4D5 Closed book by Jonas Roßner
+270F Pencil by Rana Cakir
+
+The SVG files are unchanged. Display variations in the page use CSS rotation,
+hue, grayscale, glow, shading and scale. The icons and those visual variations
+are licensed under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
